@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Netflix Polling</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <span class="logo">NETFLIX POLLING</span>
+    <a th:href="@{/web/dashboard}">Dashboard</a>
+</nav>
+
+<div class="container">
+    <h1>Series Catalog</h1>
+    <div class="grid">
+        <div class="card" th:each="s : ${series}">
+            <div class="card-genre" th:text="${s.genre}">Genre</div>
+            <h2 th:text="${s.title}">Title</h2>
+            <p th:text="${s.description}">Description</p>
+            <span class="year" th:text="${s.releaseYear}">Year</span>
+            <a class="btn" th:href="@{/web/rate/{id}(id=${s.id})}">Rate this series</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

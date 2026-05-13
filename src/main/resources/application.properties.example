@@ -1,0 +1,16 @@
+spring.application.name=proyect_netflix
+
+# Conexión a PostgreSQL debe coincidir con compose.yaml
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/TU_BASE_DE_DATOS
+spring.datasource.username=TU_USUARIO
+spring.datasource.password=TU_PASSWORD
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Espera a que Hibernate cree las tablas antes de ejecutar data.sql
+spring.jpa.defer-datasource-initialization=true
+spring.sql.init.mode=always

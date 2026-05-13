@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rate Series</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/web/catalog}" class="logo">NETFLIX POLLING</a>
+    <a th:href="@{/web/dashboard}">Dashboard</a>
+</nav>
+
+<div class="container form-container">
+    <h1>Rate <span th:text="${series.title}">Series</span></h1>
+
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="@{/web/rate}" method="post">
+        <input type="hidden" name="seriesId" th:value="${series.id}">
+
+        <label>Who are you?</label>
+        <select name="userId">
+            <option th:each="u : ${users}"
+                    th:value="${u.id}"
+                    th:text="${u.name}">User</option>
+        </select>
+
+        <label>Your score (1-5)</label>
+        <div class="stars">
+            <input type="radio" name="score" value="1" id="s1"><label for="s1">★</label>
+            <input type="radio" name="score" value="2" id="s2"><label for="s2">★</label>
+            <input type="radio" name="score" value="3" id="s3"><label for="s3">★</label>
+            <input type="radio" name="score" value="4" id="s4"><label for="s4">★</label>
+            <input type="radio" name="score" value="5" id="s5"><label for="s5">★</label>
+        </div>
+
+        <button type="submit" class="btn">Submit Rating</button>
+    </form>
+</div>
+
+</body>
+</html>

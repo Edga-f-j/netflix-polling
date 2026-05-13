@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/web/catalog}" class="logo">NETFLIX POLLING</a>
+    <span>Dashboard</span>
+</nav>
+
+<div class="container">
+    <h1>Engagement Dashboard</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Series</th>
+            <th>Average Score</th>
+            <th>Total Ratings</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="stat, i : ${stats}">
+            <td th:text="${i.count}">1</td>
+            <td th:text="${stat.title}">Title</td>
+            <td>
+                <span class="score" th:text="${#numbers.formatDecimal(stat.averageScore, 1, 1)}">4.5</span>
+                ⭐
+            </td>
+            <td th:text="${stat.totalRatings}">0</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
